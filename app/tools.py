@@ -35,6 +35,16 @@ def search_glossary(query: str) -> str:
 
     AIエンジニアリングの用語や、この講座（AIE2026）に固有の言葉について
     答える前に使うこと。query には調べたい用語を1つだけ入れる（例: "LoRA"）。
+
+    Parameters
+    ----------
+    query : str
+        資料から取得したい用語
+
+    Returns
+    -------
+    str
+        該当する資料のテキスト
     """
     q = _normalize(query)
     if not q:
@@ -73,6 +83,16 @@ def get_lecture_summary(lecture: int) -> str:
     """指定した回（1始まりの整数）の講義の要点を返す。
 
     「第3回では何を学ぶ？」のように、回の内容や関係を聞かれたときに使う。
+
+    Parameters
+    ----------
+    lecture : int
+        参照したい講義の講座数。値は自然数で指定する必要がある。
+
+    Return
+    ------
+    str
+        該当する講義回の全文
     """
     path = DATA_DIR / "lectures" / f"{lecture:02d}.md"
     if not path.exists():
@@ -85,6 +105,16 @@ def search_materials(query: str) -> str:
     """第1〜3回の本講義資料を検索し、関連ページの本文・タイトル・ページ番号を返す。
 
     queryに調べたい内容を指定する。
+
+    Parameters
+    ----------
+    query : str
+        調べたい用語・単語
+
+    Returns
+    -------
+    str
+        ツール検索の結果
     """
     from google.genai.errors import APIError
     import sqlite3
